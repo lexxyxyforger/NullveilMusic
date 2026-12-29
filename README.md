@@ -46,10 +46,12 @@
 ## Feature Showcase
 
 - **Void & Signal Visual Identity** — AMOLED-friendly deep charcoal canvas with restrained album-art ambient lighting and guaranteed WCAG 2.1 AA (`>= 4.5:1`) readability.
-- **Floating Dock Navigation** — Unified floating dock (**Now**, **Explore**, **Vault**) with integrated live mini-player and gesture + accessible button controls.
+- **5-Destination Floating Dock** — Unified floating dock (**Now**, **Explore**, **Live**, **Vault**, **Profile**) with integrated live mini-player and gesture + accessible button controls.
+- **Personal Profile & Account Recovery** — Local-first user profile (avatar, header art, bio, Listening Personality derived from real local Room history, privacy controls) + first-class **YouTube Music Account** management (Sign In, Switch Channel, Token Login, Refresh Session, Safe Sign-Out).
+- **Live Realtime Hub** — Live listening status, synchronized realtime lyrics stage with tap-to-seek, MediaSession activity & Up Next queue pulse, and opt-in auto-expiring Live Listening Presence.
 - **Deep Appearance & Personalization Studio** — 6 built-in presets, Dark/AMOLED/Light/System theme modes, custom colors, geometry/opacity/blur sliders, fonts, motion/haptics, saved custom themes, and JSON theme export/import.
-- **5 Independent Player Layouts** — *Immersive*, *Minimal*, *Full Artwork*, *Compact*, and *Lyrics-Focused*.
-- **Signature Listening Modes** — Veil Mode, Queue Timeline, Sleep Timer with internal fade-out, Driving Layout, Listening Sessions + Custom Sessions, On-Device Listening Journal, Time Capsule, Unified Vault + Local Audio, Quick Settings Tile, and Versioned JSON Backup/Restore.
+- **6 Independent Player Layouts** — *Immersive*, *Minimal*, *Full Artwork*, *Compact*, *Lyrics-Focused*, and *Cinematic*, backed by `NullVeilLyricsSyncEngine` with isolated 250ms tick recomposition.
+- **Signature Listening Modes** — Veil Mode, Queue Timeline, Sleep Timer with internal fade-out, Driving Layout, Listening Sessions + Custom Sessions, On-Device Listening Journal, Time Capsule, Unified Vault (Most Played, Collections, Local Audio), Quick Settings Tile, and Versioned JSON Backup/Restore.
 
 ---
 
@@ -84,13 +86,13 @@ Customize Nullveil Music live without editing code:
 ## Floating Dock
 
 Instead of a heavy conventional bottom bar, Nullveil Music anchors navigation in a floating capsule dock:
-- Three calm destinations: **Now**, **Explore**, and **Vault**.
+- Five calm destinations: **Now**, **Explore**, **Live**, **Vault**, and **Profile** (Settings accessible directly from Profile).
 - Integrated live mini-player strip with subtle progress glow.
 - Swipe upward to open the Full Player, swipe sideways to skip tracks, plus 48dp accessible button alternatives for every action.
 
 ---
 
-## Five Independent Player Layouts
+## Six Independent Player Layouts & Realtime Lyrics
 
 Switch player layouts anytime in **Appearance & Personalization**:
 1. **Immersive** — Centered floating artwork with ambient Signal glow and frosted utility pill.
@@ -98,8 +100,9 @@ Switch player layouts anytime in **Appearance & Personalization**:
 3. **Full Artwork** — Edge-to-edge full-bleed cover with API 31+ backdrop blur and veiled bottom controls.
 4. **Compact** — Split horizontal header with live inline Up Next queue preview underneath.
 5. **Lyrics-Focused** — Live synchronized lyrics as the centerpiece with a compact top track banner.
+6. **Cinematic** — Widescreen framed artwork stage with ambient vignette, editorial bottom metadata, and live lyric ribbon.
 
-Includes adjustable artwork scale, 3 progress bar styles (*Classic / Minimal Line / Pill*), inline lyrics toggle, and instant access to advanced engine controls.
+Powered by `NullVeilLyricsSyncEngine`: automatic lyrics loading, offset-aware synced highlighting, smooth auto-scroll, tap-to-seek, clean plain-text fallback, loading state, and one-tap Retry. High-frequency playback position ticks are isolated inside dedicated composables so artwork and transport controls never recompose every 250ms.
 
 ---
 
@@ -159,21 +162,28 @@ Your unified music library organized with frosted segmented filters (**All**, **
 
 ---
 
-## Download
+## Download (ARM64 & ARM32)
 
 Official signed APKs and `SHA256` checksums are published on **GitHub Releases**:
 
 - **Releases:** [https://github.com/lexxyxyforger/NullveilMusic/releases](https://github.com/lexxyxyforger/NullveilMusic/releases)
+
+| APK File | Target Architecture | Recommended For |
+| --- | --- | --- |
+| **`NullveilMusic-arm64-v8a.apk`** | **64-bit ARM (`arm64-v8a`)** | Almost all modern Android smartphones & tablets (recommended default) |
+| **`NullveilMusic-armeabi-v7a.apk`** | **32-bit ARM (`armeabi-v7a`)** | Legacy 32-bit Android devices running 32-bit Android OS |
+
+See [docs/abi-support.md](docs/abi-support.md), [docs/architecture.md](docs/architecture.md), [docs/performance.md](docs/performance.md), and [docs/account-recovery.md](docs/account-recovery.md) for detailed technical documentation.
 
 ---
 
 ## Installation Instructions
 
 1. Ensure your device runs **Android 8.0 (API 26)** or higher.
-2. Download the latest signed **Nullveil Music** APK and `.sha256` file from [GitHub Releases](https://github.com/lexxyxyforger/NullveilMusic/releases).
+2. Download the matching signed APK (`NullveilMusic-arm64-v8a.apk` for modern phones, or `NullveilMusic-armeabi-v7a.apk` for 32-bit devices) and its `.sha256` file from [GitHub Releases](https://github.com/lexxyxyforger/NullveilMusic/releases).
 3. Verify the checksum:
    ```bash
-   sha256sum -c NullveilMusic-Final.apk.sha256
+   sha256sum -c NullveilMusic-arm64-v8a.apk.sha256
    ```
 4. Tap the APK on your Android device, allow installation if prompted, and launch **Nullveil Music**.
 
