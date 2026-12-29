@@ -20,9 +20,9 @@
 
 ## Verification & Checksum
 
-- **Unsigned Release Build Size:** 16 MB (`Nullveil-Music-Final-unsigned.apk`)
-- **Unsigned Build SHA256:** `f8a1fc60d2dd45bf34798d3e0d577e51e195e5d447659cf889511fd3d6fc87d5`
-- **Note:** Sign with the developer's private release keystore to produce the final signed `Nullveil-Music-Final.apk` and publish its final `SHA256` checksum alongside the GitHub Release.
+- **Unsigned Release Build Size:** 16 MB (`NullveilMusic-Final-unsigned.apk`)
+- **Unsigned Build SHA256:** `3d3c8682f9d611eee86d2e06c3ed6d485c5e41f0c1fc9564443eaa5eb52560dc`
+- **Note:** Sign with the developer's private release keystore to produce the final signed `NullveilMusic-Final.apk` and publish its final `SHA256` checksum alongside the GitHub Release.
 
 ---
 
