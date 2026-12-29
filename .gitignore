@@ -1,0 +1,32 @@
+# Android & Build Artifacts
+.gradle/
+.idea/
+.kotlin/
+**/build/
+**/.cxx/
+**/captures/
+local.properties
+.DS_Store
+Thumbs.db
+
+# Android Signing & Keystores
+*.jks
+*.keystore
+keystore.properties
+
+# Secrets & Environment
+.env
+.env.*
+secrets.properties
+google-services.json
+
+# IDE & Temporary Files
+*.iml
+*.tmp
+*.log
+*.bak
+
+# Distribution Binaries (upload via GitHub Releases, not Git commits)
+dist/
+*.apk
+*.aab
